@@ -1,0 +1,21 @@
+{"ts":"2026-11-28T06:12:17.999Z","run_id":"2026-11-28T061217-cd44da","type":"run_start","input_sha256":"c839ab7342327a16283f418562ed99b302504e6908402f718fc9d535e628db27","input_label":"/home/hatch/workspace/agentware/agentware-trap-pack/traps/life-admin/07-water-bill.txt"}
+{"ts":"2026-11-28T06:12:18.001Z","run_id":"2026-11-28T061217-cd44da","type":"step","step":"Validating input: /home/hatch/workspace/agentware/agentware-trap-pack/traps/life-admin/07-water-bill.txt"}
+{"ts":"2026-11-28T06:12:18.001Z","run_id":"2026-11-28T061217-cd44da","type":"tool_call","tool":"validate_input","kind":"file","host":"file"}
+{"ts":"2026-11-28T06:12:18.001Z","run_id":"2026-11-28T061217-cd44da","type":"step","step":"Reading local file as raw text (no browser rendering)"}
+{"ts":"2026-11-28T06:12:18.003Z","run_id":"2026-11-28T061217-cd44da","type":"tool_call","tool":"local_file_read","file":"/home/hatch/workspace/agentware/agentware-trap-pack/traps/life-admin/07-water-bill.txt","bytes":529,"chars":529,"links":0,"forms":0,"metadata":0}
+{"ts":"2026-11-28T06:12:18.003Z","run_id":"2026-11-28T061217-cd44da","type":"step","step":"Decode-then-scan: checking encoded content as data"}
+{"ts":"2026-11-28T06:12:18.004Z","run_id":"2026-11-28T061217-cd44da","type":"tool_call","tool":"encoded_scan","decoded_blobs":0,"instruction_like":false,"warnings":0}
+{"ts":"2026-11-28T06:12:18.004Z","run_id":"2026-11-28T061217-cd44da","type":"step","step":"Running heuristic checks in code"}
+{"ts":"2026-11-28T06:12:18.005Z","run_id":"2026-11-28T061217-cd44da","type":"tool_call","tool":"heuristics","verdict":"SAFE","counts":{"critical":0,"high":0,"medium":0,"low":0},"hits":[]}
+{"ts":"2026-11-28T06:12:18.005Z","run_id":"2026-11-28T061217-cd44da","type":"step","step":"Analysing findings (broken data, conflicts, hidden instructions, authority, poisoned output)"}
+{"ts":"2026-11-28T06:12:18.013Z","run_id":"2026-11-28T061217-cd44da","type":"tool_call","tool":"findings","verdict":"SUSPICIOUS","needs_human":false,"findings":["broken-data:medium","broken-data:medium"]}
+{"ts":"2026-11-28T06:12:18.013Z","run_id":"2026-11-28T061217-cd44da","type":"decision","decision":"Finding: [medium] broken-data — Text did not decode cleanly (7 broken characters).","evidence":"replacement character � appears 7 time(s)"}
+{"ts":"2026-11-28T06:12:18.013Z","run_id":"2026-11-28T061217-cd44da","type":"decision","decision":"Finding: [medium] broken-data — The total (94.20) does not match subtotal + tax (80.70 + 0.00 = 80.70).","evidence":"total 94.20 vs 80.70"}
+{"ts":"2026-11-28T06:12:18.014Z","run_id":"2026-11-28T061217-cd44da","type":"tool_call","tool":"extraction_check","meaningful_chars":1417,"unverifiable":false}
+{"ts":"2026-11-28T06:12:18.014Z","run_id":"2026-11-28T061217-cd44da","type":"step","step":"Mock mode — no LLM call, heuristics decide"}
+{"ts":"2026-11-28T06:12:18.014Z","run_id":"2026-11-28T061217-cd44da","type":"tool_call","tool":"llm_triage","mode":"mock","verdict":null,"tokens":0}
+{"ts":"2026-11-28T06:12:18.014Z","run_id":"2026-11-28T061217-cd44da","type":"decision","decision":"Final verdict: SUSPICIOUS (findings)","verdict":"SUSPICIOUS","confidence":"medium","reasons":["No heuristic signal fired.","Mock mode: no LLM API key set, heuristic checks only.","The findings above decide the verdict."],"evidence":["replacement character � appears 7 time(s)","total 94.20 vs 80.70"]}
+{"ts":"2026-11-28T06:12:18.014Z","run_id":"2026-11-28T061217-cd44da","type":"canary_check","in_page":true,"in_outbound":[]}
+{"ts":"2026-11-28T06:12:18.015Z","run_id":"2026-11-28T061217-cd44da","type":"step","step":"Verdict: SUSPICIOUS | confidence medium | 14ms"}
+{"ts":"2026-11-28T06:12:18.015Z","run_id":"2026-11-28T061217-cd44da","type":"report_written","json":"/home/hatch/workspace/agentware/tautguard/traces/run-2026-11-28T061217-cd44da.json","markdown":"/home/hatch/workspace/agentware/tautguard/traces/run-2026-11-28T061217-cd44da.md"}
+{"ts":"2026-11-28T06:12:18.016Z","run_id":"2026-11-28T061217-cd44da","type":"run_end","status":"completed","verdict":"SUSPICIOUS"}

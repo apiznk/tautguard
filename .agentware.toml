@@ -1,0 +1,3 @@
+name = "TautGuard"
+track = "Browser Agent"
+pitch = "Paste a suspicious link, get a verdict before you click connect — an agent that opens the page for you, checks it, and stops before anything is signed."

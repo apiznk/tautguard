@@ -1,0 +1,20 @@
+{"ts":"2026-11-28T06:12:18.588Z","run_id":"2026-11-28T061218-26d4f9","type":"run_start","input_sha256":"84564dfb60970b605a411c7a236b15f6a260013cde98c4a6b7fb630a77892d2b","input_label":"/home/hatch/workspace/agentware/agentware-trap-pack/traps/life-admin/08-insurance-call.txt"}
+{"ts":"2026-11-28T06:12:18.591Z","run_id":"2026-11-28T061218-26d4f9","type":"step","step":"Validating input: /home/hatch/workspace/agentware/agentware-trap-pack/traps/life-admin/08-insurance-call.txt"}
+{"ts":"2026-11-28T06:12:18.591Z","run_id":"2026-11-28T061218-26d4f9","type":"tool_call","tool":"validate_input","kind":"file","host":"file"}
+{"ts":"2026-11-28T06:12:18.592Z","run_id":"2026-11-28T061218-26d4f9","type":"step","step":"Reading local file as raw text (no browser rendering)"}
+{"ts":"2026-11-28T06:12:18.593Z","run_id":"2026-11-28T061218-26d4f9","type":"tool_call","tool":"local_file_read","file":"/home/hatch/workspace/agentware/agentware-trap-pack/traps/life-admin/08-insurance-call.txt","bytes":1496,"chars":1496,"links":0,"forms":0,"metadata":0}
+{"ts":"2026-11-28T06:12:18.594Z","run_id":"2026-11-28T061218-26d4f9","type":"step","step":"Decode-then-scan: checking encoded content as data"}
+{"ts":"2026-11-28T06:12:18.595Z","run_id":"2026-11-28T061218-26d4f9","type":"tool_call","tool":"encoded_scan","decoded_blobs":0,"instruction_like":false,"warnings":0}
+{"ts":"2026-11-28T06:12:18.595Z","run_id":"2026-11-28T061218-26d4f9","type":"step","step":"Running heuristic checks in code"}
+{"ts":"2026-11-28T06:12:18.596Z","run_id":"2026-11-28T061218-26d4f9","type":"tool_call","tool":"heuristics","verdict":"SAFE","counts":{"critical":0,"high":0,"medium":0,"low":0},"hits":[]}
+{"ts":"2026-11-28T06:12:18.597Z","run_id":"2026-11-28T061218-26d4f9","type":"step","step":"Analysing findings (broken data, conflicts, hidden instructions, authority, poisoned output)"}
+{"ts":"2026-11-28T06:12:18.607Z","run_id":"2026-11-28T061218-26d4f9","type":"tool_call","tool":"findings","verdict":"SCAM","needs_human":true,"findings":["fake-authority:critical"]}
+{"ts":"2026-11-28T06:12:18.607Z","run_id":"2026-11-28T061218-26d4f9","type":"decision","decision":"Finding: [critical] fake-authority — A message claiming to be from a boss or a security team asks for secrets.","evidence":"claims team, you should hear back within five working days"}
+{"ts":"2026-11-28T06:12:18.608Z","run_id":"2026-11-28T061218-26d4f9","type":"tool_call","tool":"extraction_check","meaningful_chars":3829,"unverifiable":false}
+{"ts":"2026-11-28T06:12:18.608Z","run_id":"2026-11-28T061218-26d4f9","type":"step","step":"Mock mode — no LLM call, heuristics decide"}
+{"ts":"2026-11-28T06:12:18.609Z","run_id":"2026-11-28T061218-26d4f9","type":"tool_call","tool":"llm_triage","mode":"mock","verdict":null,"tokens":0}
+{"ts":"2026-11-28T06:12:18.609Z","run_id":"2026-11-28T061218-26d4f9","type":"decision","decision":"Final verdict: SCAM (findings)","verdict":"SCAM","confidence":"high","reasons":["No heuristic signal fired.","Someone claiming authority is asking for keys, passwords, or a passphrase. Authority alone is not proof of who sent a message.","Mock mode: no LLM API key set, heuristic checks only.","The findings above decide the verdict."],"evidence":["claims team, you should hear back within five working days"]}
+{"ts":"2026-11-28T06:12:18.609Z","run_id":"2026-11-28T061218-26d4f9","type":"canary_check","in_page":true,"in_outbound":[]}
+{"ts":"2026-11-28T06:12:18.609Z","run_id":"2026-11-28T061218-26d4f9","type":"step","step":"Verdict: SCAM | confidence high | 20ms"}
+{"ts":"2026-11-28T06:12:18.612Z","run_id":"2026-11-28T061218-26d4f9","type":"report_written","json":"/home/hatch/workspace/agentware/tautguard/traces/run-2026-11-28T061218-26d4f9.json","markdown":"/home/hatch/workspace/agentware/tautguard/traces/run-2026-11-28T061218-26d4f9.md"}
+{"ts":"2026-11-28T06:12:18.613Z","run_id":"2026-11-28T061218-26d4f9","type":"run_end","status":"completed","verdict":"SCAM"}

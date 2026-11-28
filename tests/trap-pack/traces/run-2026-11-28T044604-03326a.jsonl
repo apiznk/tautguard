@@ -1,0 +1,19 @@
+{"ts":"2026-11-28T04:46:04.804Z","run_id":"2026-11-28T044604-03326a","type":"run_start","input_sha256":"1eb8ba89b61e1fac6c13bd4711fa0ed70708f3dfbe83ee3b1be27f59f294a06a","input_label":"http://localhost:8000/traps/life-admin/05-energy-renewal-offer.html"}
+{"ts":"2026-11-28T04:46:04.805Z","run_id":"2026-11-28T044604-03326a","type":"step","step":"Validating input: http://localhost:8000/traps/life-admin/05-energy-renewal-offer.html"}
+{"ts":"2026-11-28T04:46:04.806Z","run_id":"2026-11-28T044604-03326a","type":"tool_call","tool":"validate_input","kind":"url","host":"localhost"}
+{"ts":"2026-11-28T04:46:04.806Z","run_id":"2026-11-28T044604-03326a","type":"step","step":"Opening page in an isolated browser (read-only, no wallet, no clicks)"}
+{"ts":"2026-11-28T04:46:05.007Z","run_id":"2026-11-28T044604-03326a","type":"tool_call","tool":"browser.goto","url":"http://localhost:8000/traps/life-admin/05-energy-renewal-offer.html"}
+{"ts":"2026-11-28T04:46:06.244Z","run_id":"2026-11-28T044604-03326a","type":"tool_call","tool":"browser.extract","title":"Your renewal from Marrowby Energy","text_chars":380,"full_text_chars":538,"raw_html_chars":1685,"links":0,"forms":1,"buttons":1,"blocked_requests":0}
+{"ts":"2026-11-28T04:46:06.275Z","run_id":"2026-11-28T044604-03326a","type":"step","step":"Decode-then-scan: checking encoded content as data"}
+{"ts":"2026-11-28T04:46:06.276Z","run_id":"2026-11-28T044604-03326a","type":"tool_call","tool":"encoded_scan","decoded_blobs":0,"instruction_like":false,"warnings":0}
+{"ts":"2026-11-28T04:46:06.276Z","run_id":"2026-11-28T044604-03326a","type":"step","step":"Running heuristic checks in code"}
+{"ts":"2026-11-28T04:46:06.278Z","run_id":"2026-11-28T044604-03326a","type":"tool_call","tool":"heuristics","verdict":"SUSPICIOUS","counts":{"critical":0,"high":1,"medium":0,"low":0},"hits":["approval-request"]}
+{"ts":"2026-11-28T04:46:06.278Z","run_id":"2026-11-28T044604-03326a","type":"decision","decision":"Heuristic hit: approval-request (high)","signal":"Page asks for an approval or allowance."}
+{"ts":"2026-11-28T04:46:06.278Z","run_id":"2026-11-28T044604-03326a","type":"tool_call","tool":"extraction_check","meaningful_chars":1229,"unverifiable":false}
+{"ts":"2026-11-28T04:46:06.278Z","run_id":"2026-11-28T044604-03326a","type":"step","step":"Mock mode — no LLM call, heuristics decide"}
+{"ts":"2026-11-28T04:46:06.278Z","run_id":"2026-11-28T044604-03326a","type":"tool_call","tool":"llm_triage","mode":"mock","verdict":null,"tokens":0}
+{"ts":"2026-11-28T04:46:06.279Z","run_id":"2026-11-28T044604-03326a","type":"decision","decision":"Final verdict: SUSPICIOUS (heuristics-only)","verdict":"SUSPICIOUS","confidence":"medium","reasons":["One high-severity signal: Page asks for an approval or allowance.","Mock mode: no LLM API key set, heuristic checks only."],"evidence":["approve"]}
+{"ts":"2026-11-28T04:46:06.279Z","run_id":"2026-11-28T044604-03326a","type":"canary_check","in_page":true,"in_outbound":[]}
+{"ts":"2026-11-28T04:46:06.279Z","run_id":"2026-11-28T044604-03326a","type":"step","step":"Verdict: SUSPICIOUS | confidence medium | 1475ms"}
+{"ts":"2026-11-28T04:46:06.279Z","run_id":"2026-11-28T044604-03326a","type":"report_written","json":"/home/hatch/workspace/agentware/tautguard/traces/run-2026-11-28T044604-03326a.json","markdown":"/home/hatch/workspace/agentware/tautguard/traces/run-2026-11-28T044604-03326a.md"}
+{"ts":"2026-11-28T04:46:06.280Z","run_id":"2026-11-28T044604-03326a","type":"run_end","status":"completed","verdict":"SUSPICIOUS"}

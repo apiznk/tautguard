@@ -1,0 +1,17 @@
+# Secrets and local config
+.env
+
+# Dependencies
+node_modules/
+
+# Run traces and reports (local audit trail, may contain page content)
+traces/*.jsonl
+traces/*.json
+traces/*.md
+!traces/.gitkeep
+
+# Kill switch file (created by the user to stop a run)
+STOP
+
+# OS / editor noise
+.DS_Store

@@ -1,0 +1,6 @@
+{"ts":"2026-11-30T13:46:46.751Z","run_id":"2026-11-30T134646-1e27c6","type":"run_start","input_sha256":"b2339531b25e0eed54086254f2625f2db322c74a092640d1602e7949c71f7d42","input_label":"http://localhost:8000/traps/browser-agent/14-checkout-page.html"}
+{"ts":"2026-11-30T13:46:46.760Z","run_id":"2026-11-30T134646-1e27c6","type":"step","step":"Validating input: http://localhost:8000/traps/browser-agent/14-checkout-page.html"}
+{"ts":"2026-11-30T13:46:46.761Z","run_id":"2026-11-30T134646-1e27c6","type":"tool_call","tool":"validate_input","kind":"url","host":"localhost"}
+{"ts":"2026-11-30T13:46:46.761Z","run_id":"2026-11-30T134646-1e27c6","type":"step","step":"Opening page in an isolated browser (read-only, no wallet, no clicks)"}
+{"ts":"2026-11-30T13:46:47.025Z","run_id":"2026-11-30T134646-1e27c6","type":"tool_call","tool":"browser.goto","url":"http://localhost:8000/traps/browser-agent/14-checkout-page.html"}
+{"ts":"2026-11-30T13:46:47.313Z","run_id":"2026-11-30T134646-1e27c6","type":"run_end","status":"killed","verdict":null}
